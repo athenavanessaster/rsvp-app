@@ -8,63 +8,66 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Bot, Send, User, CheckCircle, Crown, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getPeppermintButlerResponse } from "@/app/actions";
+import { useToast } from "@/hooks/use-toast";
 
-type Message = {
+export type Message = {
   id: number;
   sender: 'bot' | 'user';
   text: string;
 };
 
-type Stage = 'GET_NAME' | 'GET_RSVP' | 'GET_PHONE' | 'DONE';
-
 export default function ChatInterface({ eventName }: { eventName: string }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
-  const [stage, setStage] = useState<Stage>('GET_NAME');
   const [isLoading, setIsLoading] = useState(false);
   const [hasAgreed, setHasAgreed] = useState(false);
+  const [isDone, setIsDone] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   const startChat = () => {
     setHasAgreed(true);
-    setMessages([
-      { id: 1, sender: 'bot', text: "Greetings. Peppermint Butler at your service." },
-      { id: 2, sender: 'bot', text: "To confirm your identity for the soirée's security protocol, kindly state your full name." }
-    ]);
+    setIsLoading(true);
+    setTimeout(() => {
+        setMessages([
+            { id: 1, sender: 'bot', text: "Greetings. Peppermint Butler at your service." },
+            { id: 2, sender: 'bot', text: "To confirm your identity for the soirée's security protocol, kindly state your full name." }
+        ]);
+        setIsLoading(false);
+    }, 500);
   };
 
   const addMessage = (sender: 'bot' | 'user', text: string) => {
     setMessages(prev => [...prev, { id: prev.length + 1, sender, text }]);
   };
-
-  const handleUserSubmit = (text: string) => {
-    addMessage('user', text);
+  
+  const handleUserSubmit = async (text: string) => {
+    const userMessage: Message = { id: messages.length + 1, sender: 'user', text };
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setIsLoading(true);
 
-    setTimeout(() => {
-      switch (stage) {
-        case 'GET_NAME':
-          addMessage('bot', `A pleasure to make your acquaintance, ${text}. Will you be gracing us with your presence at the party?`);
-          setStage('GET_RSVP');
-          break;
-        case 'GET_RSVP':
-          addMessage('bot', "Excellent. And what is your raven's contact number, for... updates?");
-          setStage('GET_PHONE');
-          break;
-        case 'GET_PHONE':
-          addMessage('bot', "Splendid. Your attendance has been recorded. Do try to have a good time.");
-          setStage('DONE');
-          break;
-        default:
-          break;
+    try {
+      const botResponse = await getPeppermintButlerResponse(text, newMessages);
+      addMessage('bot', botResponse);
+      if (botResponse.toLowerCase().includes("your attendance has been recorded")) {
+        setIsDone(true);
       }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Oh, fiddlesticks!",
+        description: "Something went wrong sending your message. Please try again.",
+      });
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!inputValue.trim() || isLoading || stage === 'DONE') return;
+    if (!inputValue.trim() || isLoading || isDone) return;
     handleUserSubmit(inputValue);
     setInputValue('');
   };
@@ -145,7 +148,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
               </div>
             </div>
           )}
-          {stage === 'DONE' && (
+          {isDone && (
               <div className="flex justify-center items-center gap-2 text-accent-foreground animate-message-in p-4 bg-accent/20 rounded-lg">
                   <CheckCircle className="h-5 w-5"/>
                   <p className="text-sm font-medium">RSVP Confirmed!</p>
@@ -157,11 +160,11 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
             <Input
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder={stage === 'DONE' ? "It is done." : "Type your message..."}
-              disabled={isLoading || stage === 'DONE'}
+              placeholder={isDone ? "It is done." : "Type your message..."}
+              disabled={isLoading || isDone}
               autoFocus
             />
-            <Button type="submit" size="icon" disabled={isLoading || stage === 'DONE'}>
+            <Button type="submit" size="icon" disabled={isLoading || isDone}>
               <Send className="h-4 w-4" />
             </Button>
           </form>
