@@ -28,8 +28,8 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
   const startChat = () => {
     setHasAgreed(true);
     setMessages([
-      { id: 1, sender: 'bot', text: "Greetings. I am Peppermint Butler. I am here to assist with your RSVP." },
-      { id: 2, sender: 'bot', text: `You have been invited to the ${eventName}. To whom do I have the pleasure of speaking?` }
+      { id: 1, sender: 'bot', text: "Greetings. Peppermint Butler at your service." },
+      { id: 2, sender: 'bot', text: "To confirm your identity for the soirée's security protocol, kindly state your full name." }
     ]);
   };
 
