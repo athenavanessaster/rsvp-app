@@ -7,6 +7,7 @@ export async function getPeppermintButlerResponse(
   history: Message[]
 ): Promise<string> {
   const webhookUrl = process.env.MAKE_WEBHOOK_URL;
+  const webhookToken = process.env.MAKE_WEBHOOK_TOKEN;
 
   if (!webhookUrl || webhookUrl === 'your-make-com-webhook-url-goes-here') {
     console.error('Make.com webhook URL is not configured.');
@@ -18,6 +19,7 @@ export async function getPeppermintButlerResponse(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'x-make-apikey': webhookToken
       },
       body: JSON.stringify({
         newMessage: message,
@@ -32,7 +34,11 @@ export async function getPeppermintButlerResponse(
 
     const responseData = await response.json();
     
-    // Assuming make.com returns a JSON object with a "reply" field
+    if (responseData && typeof responseData.message === 'string') {
+        return responseData.message;
+    }
+    
+    // Fallback for previous structure, just in case
     if (typeof responseData.reply === 'string') {
         return responseData.reply;
     }
