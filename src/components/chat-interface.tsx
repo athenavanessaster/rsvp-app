@@ -105,7 +105,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="font-headline">RSVP for {eventName}</CardTitle>
           <Avatar>
-            <AvatarImage src="https://i.imgur.com/KZnS763.png" alt="Peppermint Butler" />
+            <AvatarImage src="/peppermint.jpg" alt="Peppermint Butler" />
             <AvatarFallback><Bot /></AvatarFallback>
           </Avatar>
         </CardHeader>
@@ -121,7 +121,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
             >
               <Avatar>
                  {message.sender === 'bot' ? (
-                  <AvatarImage src="https://i.imgur.com/KZnS763.png" alt="Peppermint Butler" />
+                  <AvatarImage src="/peppermint.jpg" alt="Peppermint Butler" />
                  ) : null}
                 <AvatarFallback>
                   {message.sender === 'bot' ? <Bot /> : <User />}
@@ -138,7 +138,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
           {isLoading && (
             <div className="flex items-start gap-3 mr-auto">
               <Avatar>
-                <AvatarImage src="https://i.imgur.com/KZnS763.png" alt="Peppermint Butler" />
+                <AvatarImage src="/peppermint.jpg" alt="Peppermint Butler" />
                 <AvatarFallback><Bot /></AvatarFallback>
               </Avatar>
               <div className="p-3 bg-muted rounded-2xl rounded-bl-none">
