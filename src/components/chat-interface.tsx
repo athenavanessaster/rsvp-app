@@ -19,8 +19,8 @@ type Stage = 'GET_NAME' | 'GET_RSVP' | 'GET_PHONE' | 'DONE';
 
 export default function ChatInterface({ eventName }: { eventName: string }) {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, sender: 'bot', text: "Hey! BMO is here to help with your RSVP." },
-    { id: 2, sender: 'bot', text: `Welcome to the RSVP for the ${eventName}! Who is this?` }
+    { id: 1, sender: 'bot', text: "Greetings. I am Peppermint Butler. I am here to assist with your RSVP." },
+    { id: 2, sender: 'bot', text: `You have been invited to the ${eventName}. To whom do I have the pleasure of speaking?` }
   ]);
   const [inputValue, setInputValue] = useState('');
   const [stage, setStage] = useState<Stage>('GET_NAME');
@@ -38,15 +38,15 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
     setTimeout(() => {
       switch (stage) {
         case 'GET_NAME':
-          addMessage('bot', `Mathematical! Nice to meet you, ${text}! Are you coming to the party?`);
+          addMessage('bot', `A pleasure to make your acquaintance, ${text}. Will you be gracing us with your presence at the party?`);
           setStage('GET_RSVP');
           break;
         case 'GET_RSVP':
-          addMessage('bot', "Algebraic! What's your carrier pigeon number for updates?");
+          addMessage('bot', "Excellent. And what is your raven's contact number, for... updates?");
           setStage('GET_PHONE');
           break;
         case 'GET_PHONE':
-          addMessage('bot', "Awesome! You're all set. It's gonna be rhombus!");
+          addMessage('bot', "Splendid. Your attendance has been recorded. Do try to have a good time.");
           setStage('DONE');
           break;
         default:
@@ -74,7 +74,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="font-headline">RSVP for {eventName}</CardTitle>
         <Avatar>
-          <AvatarImage src="https://i.imgur.com/5G2zY9R.png" alt="BMO" />
+          <AvatarImage src="https://i.imgur.com/KZnS763.png" alt="Peppermint Butler" />
           <AvatarFallback><Bot /></AvatarFallback>
         </Avatar>
       </CardHeader>
@@ -90,7 +90,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
           >
             <Avatar>
                {message.sender === 'bot' ? (
-                <AvatarImage src="https://i.imgur.com/5G2zY9R.png" alt="BMO" />
+                <AvatarImage src="https://i.imgur.com/KZnS763.png" alt="Peppermint Butler" />
                ) : null}
               <AvatarFallback>
                 {message.sender === 'bot' ? <Bot /> : <User />}
@@ -107,7 +107,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
         {isLoading && (
           <div className="flex items-start gap-3 mr-auto">
             <Avatar>
-              <AvatarImage src="https://i.imgur.com/5G2zY9R.png" alt="BMO" />
+              <AvatarImage src="https://i.imgur.com/KZnS763.png" alt="Peppermint Butler" />
               <AvatarFallback><Bot /></AvatarFallback>
             </Avatar>
             <div className="p-3 bg-muted rounded-2xl rounded-bl-none">
@@ -131,7 +131,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
           <Input
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder={stage === 'DONE' ? "Yay! BMO is happy." : "Type your message..."}
+            placeholder={stage === 'DONE' ? "It is done." : "Type your message..."}
             disabled={isLoading || stage === 'DONE'}
             autoFocus
           />
