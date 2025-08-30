@@ -31,7 +31,7 @@ export async function getPeppermintButlerResponse(
       method: 'POST',
       headers: headers,
       body: JSON.stringify({
-        newMessage: message,
+        message: message,
         history: history,
         conversationId: conversationId,
       }),
