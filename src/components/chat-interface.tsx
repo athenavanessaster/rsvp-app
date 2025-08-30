@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bot, Send, User, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 type Message = {
   id: number;
@@ -18,8 +19,8 @@ type Stage = 'GET_NAME' | 'GET_RSVP' | 'GET_PHONE' | 'DONE';
 
 export default function ChatInterface({ eventName }: { eventName: string }) {
   const [messages, setMessages] = useState<Message[]>([
-    { id: 1, sender: 'bot', text: "Hello! I'm the RSVP assistant for the event." },
-    { id: 2, sender: 'bot', text: `Welcome to the RSVP for ${eventName}! What's your name?` }
+    { id: 1, sender: 'bot', text: "Hey! BMO is here to help with your RSVP." },
+    { id: 2, sender: 'bot', text: `Welcome to the RSVP for the ${eventName}! Who is this?` }
   ]);
   const [inputValue, setInputValue] = useState('');
   const [stage, setStage] = useState<Stage>('GET_NAME');
@@ -37,15 +38,15 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
     setTimeout(() => {
       switch (stage) {
         case 'GET_NAME':
-          addMessage('bot', `Nice to meet you, ${text}! Will you be attending? (e.g., Yes, No, Maybe)`);
+          addMessage('bot', `Mathematical! Nice to meet you, ${text}! Are you coming to the party?`);
           setStage('GET_RSVP');
           break;
         case 'GET_RSVP':
-          addMessage('bot', "Thanks for letting us know! What's a good phone number to reach you at for event updates?");
+          addMessage('bot', "Algebraic! What's your carrier pigeon number for updates?");
           setStage('GET_PHONE');
           break;
         case 'GET_PHONE':
-          addMessage('bot', "Perfect! Your RSVP is complete. We're looking forward to the event!");
+          addMessage('bot', "Awesome! You're all set. It's gonna be rhombus!");
           setStage('DONE');
           break;
         default:
@@ -69,10 +70,11 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
   }, [messages, isLoading]);
 
   return (
-    <Card className="w-full max-w-lg h-[90vh] max-h-[700px] flex flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-500">
+    <Card className="w-full max-w-lg h-[90vh] max-h-[700px] flex flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-500 bg-card/80 backdrop-blur-sm">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="font-headline">RSVP for {eventName}</CardTitle>
         <Avatar>
+          <AvatarImage src="https://i.imgur.com/5G2zY9R.png" alt="BMO" />
           <AvatarFallback><Bot /></AvatarFallback>
         </Avatar>
       </CardHeader>
@@ -87,6 +89,9 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
             )}
           >
             <Avatar>
+               {message.sender === 'bot' ? (
+                <AvatarImage src="https://i.imgur.com/5G2zY9R.png" alt="BMO" />
+               ) : null}
               <AvatarFallback>
                 {message.sender === 'bot' ? <Bot /> : <User />}
               </AvatarFallback>
@@ -102,6 +107,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
         {isLoading && (
           <div className="flex items-start gap-3 mr-auto">
             <Avatar>
+              <AvatarImage src="https://i.imgur.com/5G2zY9R.png" alt="BMO" />
               <AvatarFallback><Bot /></AvatarFallback>
             </Avatar>
             <div className="p-3 bg-muted rounded-2xl rounded-bl-none">
@@ -116,7 +122,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
         {stage === 'DONE' && (
             <div className="flex justify-center items-center gap-2 text-accent-foreground animate-message-in p-4 bg-accent/20 rounded-lg">
                 <CheckCircle className="h-5 w-5"/>
-                <p className="text-sm font-medium">RSVP Confirmed</p>
+                <p className="text-sm font-medium">RSVP Confirmed!</p>
             </div>
         )}
       </CardContent>
@@ -125,7 +131,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
           <Input
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder={stage === 'DONE' ? "Thank you!" : "Type your message..."}
+            placeholder={stage === 'DONE' ? "Yay! BMO is happy." : "Type your message..."}
             disabled={isLoading || stage === 'DONE'}
             autoFocus
           />

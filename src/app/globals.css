@@ -4,20 +4,20 @@
 
 @layer base {
   :root {
-    --background: 210 29% 95%; /* #F0F4F8 */
-    --foreground: 222.2 84% 4.9%;
+    --background: 201 100% 88%; /* #C2E8FF */
+    --foreground: 224 76% 25%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 208 48% 65%; /* #79A7D3 */
+    --primary: 45 93% 58%; /* #F8D147 */
     --primary-foreground: 222.2 47.4% 11.2%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 102 44% 69%; /* #A3D18E */
-    --accent-foreground: 100 25% 15%;
+    --accent: 291 64% 73%; /* #DA9FF2 */
+    --accent-foreground: 291 35% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 214.3 31.8% 91.4%;
@@ -37,14 +37,14 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 208 48% 65%;
+    --primary: 45 93% 58%;
     --primary-foreground: 222.2 47.4% 11.2%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215.4 16.3% 56.9%;
-    --accent: 102 44% 69%;
-    --accent-foreground: 100 25% 15%;
+    --accent: 291 64% 73%;
+    --accent-foreground: 291 35% 15%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 217.2 32.6% 17.5%;
@@ -64,5 +64,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: url('https://i.imgur.com/Q5I2T19.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
   }
 }
