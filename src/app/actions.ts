@@ -4,14 +4,18 @@ import type { Message } from '@/components/chat-interface';
 
 export async function getPeppermintButlerResponse(
   message: string,
-  history: Message[]
-): Promise<string> {
+  history: Message[],
+  conversationId: string | null
+): Promise<{ message: string; conversationId: string | null; }> {
   const webhookUrl = process.env.MAKE_WEBHOOK_URL;
   const webhookToken = process.env.MAKE_WEBHOOK_TOKEN;
 
   if (!webhookUrl || webhookUrl === 'your-make-com-webhook-url-goes-here') {
     console.error('Make.com webhook URL is not configured.');
-    return "It seems my connection to the Candy Kingdom is on the fritz. Please try again later.";
+    return { 
+      message: "It seems my connection to the Candy Kingdom is on the fritz. Please try again later.",
+      conversationId: conversationId
+    };
   }
 
   try {
@@ -24,28 +28,38 @@ export async function getPeppermintButlerResponse(
       body: JSON.stringify({
         newMessage: message,
         history: history,
+        conversationId: conversationId,
       }),
     });
 
     if (!response.ok) {
       console.error('Make.com webhook failed with status:', response.status, await response.text());
-      return "I seem to be having... technical difficulties. Apologies.";
+      return { 
+        message: "I seem to be having... technical difficulties. Apologies.",
+        conversationId: conversationId 
+      };
     }
 
     const responseData = await response.json();
     
     if (responseData && typeof responseData.message === 'string') {
-        return responseData.message;
+        return {
+          message: responseData.message,
+          conversationId: responseData.conversationId || conversationId
+        };
     }
     
     // Fallback for previous structure, just in case
     if (typeof responseData.reply === 'string') {
-        return responseData.reply;
+        return {
+          message: responseData.reply,
+          conversationId: responseData.conversationId || conversationId
+        };
     }
     
     // Fallback for plain text response
     if (typeof responseData === 'string') {
-        return responseData;
+        return { message: responseData, conversationId: conversationId };
     }
     
     // Fallback for other JSON structures if make.com sends text directly
@@ -53,18 +67,25 @@ export async function getPeppermintButlerResponse(
     if (textResponse) {
         try {
             const json = JSON.parse(textResponse);
-            if (json.text) return json.text;
+            if (json.text) return { message: json.text, conversationId: json.conversationId || conversationId };
+            if (json.message) return { message: json.message, conversationId: json.conversationId || conversationId };
         } catch (e) {
             // It's not JSON, so it might be plain text
-            return textResponse;
+            return { message: textResponse, conversationId: conversationId };
         }
     }
 
     console.error('Unexpected response format from Make.com:', responseData);
-    return "My apologies, I received a rather... peculiar message that I cannot decipher.";
+    return { 
+      message: "My apologies, I received a rather... peculiar message that I cannot decipher.",
+      conversationId: conversationId
+    };
 
   } catch (error) {
     console.error('Error calling Make.com webhook:', error);
-    return "There was an error in the dark arts of communication. Please try again.";
+    return {
+      message: "There was an error in the dark arts of communication. Please try again.",
+      conversationId: conversationId
+    };
   }
 }

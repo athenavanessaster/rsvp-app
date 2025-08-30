@@ -23,6 +23,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
   const [isLoading, setIsLoading] = useState(false);
   const [hasAgreed, setHasAgreed] = useState(false);
   const [isDone, setIsDone] = useState(false);
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
@@ -49,8 +50,9 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
     setIsLoading(true);
 
     try {
-      const botResponse = await getPeppermintButlerResponse(text, newMessages);
+      const { message: botResponse, conversationId: newConversationId } = await getPeppermintButlerResponse(text, newMessages, conversationId);
       addMessage('bot', botResponse);
+      setConversationId(newConversationId);
       if (botResponse.toLowerCase().includes("your attendance has been recorded")) {
         setIsDone(true);
       }
