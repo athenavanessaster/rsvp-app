@@ -19,12 +19,17 @@ export async function getPeppermintButlerResponse(
   }
 
   try {
+    const headers: HeadersInit = {
+        'Content-Type': 'application/json',
+    };
+
+    if (webhookToken) {
+        headers['x-make-apikey'] = webhookToken;
+    }
+      
     const response = await fetch(webhookUrl, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-make-apikey': webhookToken
-      },
+      headers: headers,
       body: JSON.stringify({
         newMessage: message,
         history: history,
