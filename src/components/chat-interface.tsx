@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Bot, Send, User, CheckCircle, Crown } from "lucide-react";
+import { Bot, Send, User, CheckCircle, Crown, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 type Message = {
   id: number;
@@ -19,14 +18,20 @@ type Message = {
 type Stage = 'GET_NAME' | 'GET_RSVP' | 'GET_PHONE' | 'DONE';
 
 export default function ChatInterface({ eventName }: { eventName: string }) {
-  const [messages, setMessages] = useState<Message[]>([
-    { id: 1, sender: 'bot', text: "Greetings. I am Peppermint Butler. I am here to assist with your RSVP." },
-    { id: 2, sender: 'bot', text: `You have been invited to the ${eventName}. To whom do I have the pleasure of speaking?` }
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [stage, setStage] = useState<Stage>('GET_NAME');
   const [isLoading, setIsLoading] = useState(false);
+  const [hasAgreed, setHasAgreed] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  const startChat = () => {
+    setHasAgreed(true);
+    setMessages([
+      { id: 1, sender: 'bot', text: "Greetings. I am Peppermint Butler. I am here to assist with your RSVP." },
+      { id: 2, sender: 'bot', text: `You have been invited to the ${eventName}. To whom do I have the pleasure of speaking?` }
+    ]);
+  };
 
   const addMessage = (sender: 'bot' | 'user', text: string) => {
     setMessages(prev => [...prev, { id: prev.length + 1, sender, text }]);
@@ -70,15 +75,27 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
     }
   }, [messages, isLoading]);
 
+  if (!hasAgreed) {
+    return (
+      <div className="w-full max-w-lg">
+        <Alert className="bg-pink-100/80 border-pink-200/80 text-pink-900 backdrop-blur-sm shadow-lg animate-in fade-in zoom-in-95 duration-500">
+          <Crown className="h-5 w-5 text-pink-600" />
+          <AlertTitle className="font-bold text-pink-800">A Royal Decree from Princess Bubblegum</AlertTitle>
+          <AlertDescription className="text-sm leading-relaxed mt-2 space-y-3">
+            <p>By royal decree, before you proceed to chat with my loyal servant, Peppermint Butler, you must acknowledge the Candy Kingdom's Information Gathering Act.</p>
+            <p>By clicking "I Understand and Agree", you consent to us recording your name and RSVP status for the upcoming soirée. This data is used strictly for party-planning (e.g., ensuring we have enough punch and little umbrellas for everyone) and will not be shared with any goblins, wizards, or unauthorized entities.</p>
+            <p>Peppermint Butler is under strict orders not to inquire about any of your personal valuables. Please do not share any sensitive information.</p>
+          </AlertDescription>
+          <Button onClick={startChat} className="w-full mt-4 bg-pink-500 hover:bg-pink-600 text-white">
+            <ShieldCheck className="mr-2 h-4 w-4" /> I Understand and Agree
+          </Button>
+        </Alert>
+      </div>
+    );
+  }
+
   return (
     <div className="w-full max-w-lg">
-       <Alert className="mb-4 bg-pink-100/80 border-pink-200/80 text-pink-900 backdrop-blur-sm shadow-lg animate-in fade-in zoom-in-95 duration-500">
-        <Crown className="h-5 w-5 text-pink-600" />
-        <AlertTitle className="font-bold text-pink-800">A Royal Decree from Princess Bubblegum</AlertTitle>
-        <AlertDescription className="text-xs leading-relaxed mt-1">
-        By royal decree, your chat with my loyal servant, Peppermint Butler, is subject to the Candy Kingdom's Information Gathering Act. This means we'll be noting your name and whether you'll be gracing our upcoming soirée. This information is strictly for party-planning purposes, you know, so we have enough punch and little umbrellas for everyone! Peppermint Butler is under strict orders not to inquire about any of your personal valuables, so no need to mention your account numbers or any other such nonsense. Now, let the party preparations commence!
-        </AlertDescription>
-      </Alert>
       <Card className="w-full h-[90vh] max-h-[700px] flex flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-500 bg-card/80 backdrop-blur-sm">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="font-headline">RSVP for {eventName}</CardTitle>
