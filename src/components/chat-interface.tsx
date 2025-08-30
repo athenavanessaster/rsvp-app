@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, FormEvent } from "react";
+import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -102,12 +103,15 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
   return (
     <div className="w-full max-w-lg">
       <Card className="w-full h-[90vh] max-h-[700px] flex flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-500 bg-card/80 backdrop-blur-sm">
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="font-headline">RSVP for {eventName}</CardTitle>
-          <Avatar>
-            <AvatarImage src="/peppermint.jpg" alt="Peppermint Butler" />
-            <AvatarFallback><Bot /></AvatarFallback>
-          </Avatar>
+        <CardHeader className="flex flex-col items-center text-center space-y-4">
+          <Image src="/logo.png" alt="Event Logo" width={250} height={125} className="object-contain" />
+          <div className="flex flex-row items-center justify-center w-full">
+            <CardTitle className="font-headline text-center flex-1">RSVP for {eventName}</CardTitle>
+            <Avatar className="ml-4">
+              <AvatarImage src="/peppermint.jpg" alt="Peppermint Butler" />
+              <AvatarFallback><Bot /></AvatarFallback>
+            </Avatar>
+          </div>
         </CardHeader>
         <CardContent ref={scrollAreaRef} className="flex-1 overflow-y-auto p-4 space-y-4">
           {messages.map((message, index) => (
