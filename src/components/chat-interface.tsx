@@ -83,7 +83,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
           <AlertTitle className="font-bold text-pink-800">A Royal Decree from Princess Bubblegum</AlertTitle>
           <AlertDescription className="text-sm leading-relaxed mt-2 space-y-3">
             <p>By royal decree, before you proceed to chat with my loyal servant, Peppermint Butler, you must acknowledge the Candy Kingdom's Information Gathering Act.</p>
-            <p>By clicking "I Understand and Agree", you consent to us recording your name and RSVP status for the upcoming soirée. This data is used strictly for party-planning (e.g., ensuring we have enough punch and little umbrellas for everyone) and will not be shared with any goblins, wizards, or unauthorized entities.</p>
+            <p>By clicking "I Understand and Agree", you consent to us recording your name and RSVP status for the upcoming soirée. This data is used strictly for party-planning (e.g., making sure we have enough juice boxes and party hats) and will not be shared with any goblins, wizards, or unauthorized entities.</p>
             <p>Peppermint Butler is under strict orders not to inquire about any of your personal valuables. Please do not share any sensitive information.</p>
           </AlertDescription>
           <Button onClick={startChat} className="w-full mt-4 bg-pink-500 hover:bg-pink-600 text-white">
