@@ -45,42 +45,47 @@ export async function getPeppermintButlerResponse(
       };
     }
 
-    const responseData = await response.json();
-    
-    if (responseData && typeof responseData.message === 'string') {
-        return {
-          message: responseData.message,
-          conversationId: responseData.conversationId || conversationId
+    // First, get the raw text of the response
+    const responseText = await response.text();
+    if (!responseText) {
+        console.error('Make.com webhook returned an empty response.');
+        return { 
+            message: "My apologies, I received a rather... peculiar and empty message that I cannot decipher.",
+            conversationId: conversationId
         };
     }
     
-    // Fallback for previous structure, just in case
-    if (typeof responseData.reply === 'string') {
-        return {
-          message: responseData.reply,
-          conversationId: responseData.conversationId || conversationId
-        };
-    }
-    
-    // Fallback for plain text response
-    if (typeof responseData === 'string') {
-        return { message: responseData, conversationId: conversationId };
-    }
-    
-    // Fallback for other JSON structures if make.com sends text directly
-    const textResponse = await response.text();
-    if (textResponse) {
-        try {
-            const json = JSON.parse(textResponse);
-            if (json.text) return { message: json.text, conversationId: json.conversationId || conversationId };
-            if (json.message) return { message: json.message, conversationId: json.conversationId || conversationId };
-        } catch (e) {
-            // It's not JSON, so it might be plain text
-            return { message: textResponse, conversationId: conversationId };
+    // Try to parse it as JSON
+    try {
+        const responseData = JSON.parse(responseText);
+
+        if (responseData && typeof responseData.message === 'string') {
+            return {
+              message: responseData.message,
+              conversationId: responseData.conversationId || conversationId
+            };
         }
+        
+        // Fallback for older structure
+        if (typeof responseData.reply === 'string') {
+            return {
+              message: responseData.reply,
+              conversationId: responseData.conversationId || conversationId
+            };
+        }
+
+        // Add more specific checks if needed
+        if (responseData.text) {
+             return { message: responseData.text, conversationId: responseData.conversationId || conversationId };
+        }
+
+    } catch (e) {
+        // If parsing fails, it's likely a plain text response
+        return { message: responseText, conversationId: conversationId };
     }
 
-    console.error('Unexpected response format from Make.com:', responseData);
+
+    console.error('Unexpected JSON structure from Make.com:', responseText);
     return { 
       message: "My apologies, I received a rather... peculiar message that I cannot decipher.",
       conversationId: conversationId
