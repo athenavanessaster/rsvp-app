@@ -75,7 +75,7 @@ export default function ChatInterface({ eventName }: { eventName: string }) {
        <Alert className="mb-4 bg-pink-100/80 border-pink-200/80 text-pink-900 backdrop-blur-sm shadow-lg animate-in fade-in zoom-in-95 duration-500">
         <Crown className="h-5 w-5 text-pink-600" />
         <AlertTitle className="font-bold text-pink-800">A Royal Decree from Princess Bubblegum</AlertTitle>
-        <AlertDescription className="text-sm leading-relaxed mt-1">
+        <AlertDescription className="text-xs leading-relaxed mt-1">
         By royal decree, your chat with my loyal servant, Peppermint Butler, is subject to the Candy Kingdom's Information Gathering Act. This means we'll be noting your name and whether you'll be gracing our upcoming soirée. This information is strictly for party-planning purposes, you know, so we have enough punch and little umbrellas for everyone! Peppermint Butler is under strict orders not to inquire about any of your personal valuables, so no need to mention your account numbers or any other such nonsense. Now, let the party preparations commence!
         </AlertDescription>
       </Alert>
