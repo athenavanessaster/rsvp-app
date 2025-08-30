@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'RSVP Chatbot',
-  description: "An AI-powered assistant to streamline your event's RSVP process.",
+  title: 'Katelin\'s 7th Birthday RSVP Chatbot',
+  description: "An AI-powered assistant to streamline the RSVP process.",
 };
 
 export default function RootLayout({
